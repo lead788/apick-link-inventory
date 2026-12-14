@@ -1,0 +1,74 @@
+{
+  "id": "apick-link-inventory",
+  "bin": "link-inventory",
+  "title": "페이지 링크 인벤토리",
+  "description": "페이지 안의 링크를 모두 뽑아 내부·외부 구분과 함께 표로 만듭니다.",
+  "usage": "<파일.txt|값...>",
+  "input": {
+    "type": "lines",
+    "normalize": "url"
+  },
+  "options": [
+    {
+      "name": "same-origin",
+      "help": "같은 사이트 링크만(true/false)"
+    },
+    {
+      "name": "count",
+      "help": "최대 링크 수",
+      "default": "200"
+    }
+  ],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/web_links",
+      "params": {
+        "url": "{input}",
+        "same_origin": "{opt.same-origin}",
+        "max_links": "{opt.count}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "페이지",
+      "path": [
+        "$input"
+      ]
+    },
+    {
+      "name": "링크",
+      "path": [
+        "url",
+        "href"
+      ]
+    },
+    {
+      "name": "텍스트",
+      "path": [
+        "text",
+        "title"
+      ],
+      "fmt": "cut:40"
+    },
+    {
+      "name": "구분",
+      "path": [
+        "type",
+        "kind"
+      ]
+    }
+  ],
+  "rows": {
+    "path": [
+      "links"
+    ]
+  },
+  "summary": [
+    {
+      "type": "count",
+      "title": "링크 수"
+    }
+  ]
+}

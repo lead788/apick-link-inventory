@@ -1,0 +1,54 @@
+{
+  "sampleKind": "lines",
+  "sampleFile": "sample.txt",
+  "sampleValues": [
+    "https://example.com"
+  ],
+  "sampleOptions": {},
+  "mock": {
+    "/rest/web_links": {
+      "links": [
+        {
+          "url": "https://example.com/a",
+          "text": "소개",
+          "type": "internal"
+        },
+        {
+          "url": "https://other.example.org/",
+          "text": "외부",
+          "type": "external"
+        }
+      ],
+      "cost": 10
+    }
+  },
+  "expect": {
+    "링크": "https://example.com/a",
+    "텍스트": "소개"
+  },
+  "expectedRows": [
+    {
+      "입력값": "https://example.com",
+      "페이지": "https://example.com/",
+      "링크": "https://example.com/a",
+      "텍스트": "소개",
+      "구분": "internal",
+      "처리상태": "완료"
+    },
+    {
+      "입력값": "https://example.com",
+      "페이지": "https://example.com/",
+      "링크": "https://other.example.org/",
+      "텍스트": "외부",
+      "구분": "external",
+      "처리상태": "완료"
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/web_links"
+  ],
+  "expectedFirstParams": {
+    "url": "https://example.com/",
+    "max_links": "200"
+  }
+}
